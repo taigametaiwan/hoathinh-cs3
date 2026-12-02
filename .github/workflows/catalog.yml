@@ -3,11 +3,6 @@ name: Update plugin catalog
 on:
   push:
     branches: [main]
-    paths:
-      - '*.cs3'
-      - 'catalog-config.json'
-      - 'scripts/generate_catalog.py'
-      - '.github/workflows/catalog.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,6 +10,7 @@ permissions:
 
 jobs:
   catalog:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
