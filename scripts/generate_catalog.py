@@ -57,10 +57,8 @@ def main():
         key = entry["internalName"].casefold()
         if key in used:
             raise ValueError(f"Duplicate internalName: {entry['internalName']}")
-        if key not in files:
-            raise ValueError(f"Listed addon is missing: {entry['internalName']}.cs3")
-        if files[key].name in excluded:
-            raise ValueError(f"Listed addon is excluded: {files[key].name}")
+        if key not in files or files[key].name in excluded:
+            continue
         used.add(key)
         result.append(refresh(entry, files[key], package_info(files[key])))
     for key, path in sorted(files.items()):
